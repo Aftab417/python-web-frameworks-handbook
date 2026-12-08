@@ -1,0 +1,78 @@
+/* Minimal styling for the Task Manager capstone. */
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  color: #1f2430;
+  background: #f7f8fa;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #dde1e8;
+}
+header h1 { margin: 0; font-size: 1.4rem; }
+header a { color: #2456c4; text-decoration: none; }
+nav { display: flex; gap: .9rem; align-items: baseline; }
+nav span { color: #667; }
+
+.flash { padding: .55rem .8rem; border-radius: 6px; }
+.flash.success { background: #e2f5e7; color: #1c6b34; }
+.flash.error { background: #fde4e4; color: #a02020; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  background: #fff;
+  border: 1px solid #dde1e8;
+  border-radius: 8px;
+  padding: 1.2rem;
+  max-width: 380px;
+}
+.card label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+.card input { padding: .45rem .6rem; border: 1px solid #c6ccd6; border-radius: 6px; font: inherit; }
+
+button {
+  font: inherit;
+  padding: .45rem .9rem;
+  border: none;
+  border-radius: 6px;
+  background: #2456c4;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #1d47a3; }
+
+.quick-add { display: flex; gap: .5rem; margin: 1rem 0; }
+.quick-add input { flex: 1; padding: .45rem .6rem; border: 1px solid #c6ccd6; border-radius: 6px; font: inherit; }
+
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: #fff;
+  border: 1px solid #dde1e8;
+  border-radius: 8px;
+  padding: .5rem .8rem;
+  margin-bottom: .5rem;
+}
+.task-list li.done .title { text-decoration: line-through; color: #99a; }
+.task-list li.empty { color: #778; justify-content: center; }
+.task-list .title { flex: 1; }
+.task-list .date { color: #99a; font-size: .85rem; }
+.task-list form { margin: 0; }
+.task-list .toggle { background: #e8ecf4; color: #2456c4; padding: .25rem .55rem; }
+.task-list .delete { background: #fdeaea; color: #a02020; padding: .25rem .55rem; }
+.task-list .edit { color: #2456c4; font-size: .9rem; }
+
+footer { margin-top: 2rem; color: #99a; }

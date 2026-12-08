@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}My tasks — Task Manager{% endblock %}
+
+{% block content %}
+  <h2>My tasks</h2>
+
+  {# Quick-add form posts to the same view as the full "New task" page #}
+  <form method="post" action="{{ url_for('tasks.create_task') }}" class="quick-add">
+    <input name="title" placeholder="Add a task..." required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="task-list">
+    {% for task in tasks %}
+      <li class="{{ 'done' if task.done }}">
+        <form method="post" action="{{ url_for('tasks.toggle_task', task_id=task.id) }}">
+          <button type="submit" class="toggle" title="Toggle done">
+            {{ '✔' if task.done else '○' }}
+          </button>
+        </form>
+
+        <span class="title">{{ task.title }}</span>
+        <span class="date">{{ task.created_at.strftime('%Y-%m-%d') }}</span>
+
+        <a class="edit" href="{{ url_for('tasks.edit_task', task_id=task.id) }}">edit</a>
+
+        <form method="post" action="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+              onsubmit="return confirm('Delete this task?');">
+          <button type="submit" class="delete" title="Delete">✕</button>
+        </form>
+      </li>
+    {% else %}
+      <li class="empty">Nothing here yet — add your first task above.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

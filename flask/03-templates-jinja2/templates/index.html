@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Jinja2 Demo{% endblock %}
+
+{% block content %}
+  <h1>Hello, {{ name }}!</h1>
+  <p>You have {{ tasks|length }} tasks ({{ name|upper }} is on it).</p>
+
+  <ul>
+  {% for task in tasks %}
+    <li>
+      {{ loop.index }}.
+      {% if task.done %}
+        <s>{{ task.title }}</s> ✔
+      {% else %}
+        {{ task.title }}
+      {% endif %}
+    </li>
+  {% else %}
+    <li>No tasks yet — enjoy the free time.</li>
+  {% endfor %}
+  </ul>
+{% endblock %}

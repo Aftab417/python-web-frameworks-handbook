@@ -1,0 +1,5 @@
+# Copy this file to `.env` (same folder) and fill in real values.
+# The real .env must be in .gitignore — never commit secrets.
+# Generate a key: python -c "import secrets; print(secrets.token_hex(32))"
+SECRET_KEY=replace-me-with-64-hex-chars
+APP_MESSAGE=Hello from environment configuration!

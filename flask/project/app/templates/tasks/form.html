@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{# One template serves both create (task=None) and edit (task set) — module 03 #}
+
+{% block title %}{{ 'Edit task' if task else 'New task' }} — Task Manager{% endblock %}
+
+{% block content %}
+  <h2>{{ 'Edit task' if task else 'New task' }}</h2>
+  <form method="post" class="card">
+    <label>Title
+      <input name="title" value="{{ task.title if task else '' }}" required autofocus>
+    </label>
+    <button type="submit">{{ 'Save changes' if task else 'Create task' }}</button>
+    <a href="{{ url_for('tasks.task_list') }}">Cancel</a>
+  </form>
+{% endblock %}

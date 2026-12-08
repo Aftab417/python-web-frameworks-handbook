@@ -1,0 +1,131 @@
+/* Minimal styles for the handbook blog project. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #222;
+  background: #fafafa;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: #0c4b33; /* Django green */
+  color: #fff;
+}
+.nav a { color: #fff; text-decoration: none; margin-left: 0.75rem; }
+.nav a:hover { text-decoration: underline; }
+.brand { font-weight: 700; font-size: 1.15rem; margin-left: 0 !important; }
+.nav .muted { color: #cde; margin-left: 0.75rem; }
+.inline-form { display: inline; }
+.link-button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  margin-left: 0.75rem;
+  padding: 0;
+}
+
+/* Messages */
+.messages { list-style: none; margin: 0; padding: 0; }
+.message { padding: 0.5rem 1.25rem; }
+.message.success { background: #e3f6e8; color: #14532d; }
+.message.error { background: #fdecec; color: #7f1d1d; }
+
+/* Posts */
+.post-list { list-style: none; padding: 0; }
+.post-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.post-card h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.post-card a { color: #0c4b33; text-decoration: none; }
+.post-card a:hover { text-decoration: underline; }
+.meta { color: #777; font-size: 0.85rem; margin: 0.25rem 0; }
+.muted { color: #777; }
+
+.tag-bar a { margin-right: 0.5rem; color: #0c4b33; }
+.tag-bar a.active { font-weight: 700; text-decoration: underline; }
+.tags .tag {
+  display: inline-block;
+  background: #e8f2ee;
+  color: #0c4b33;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  margin-right: 0.35rem;
+  text-decoration: none;
+}
+.draft-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+}
+
+/* Forms */
+form p { margin: 0.75rem 0; }
+input[type="text"], input[type="password"], input[type="email"], textarea, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+button[type="submit"] {
+  background: #0c4b33;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+button[type="submit"]:hover { background: #0a3d2a; }
+button.danger { background: #b91c1c; }
+button.danger:hover { background: #991b1b; }
+.errorlist { color: #b91c1c; list-style: none; padding: 0; margin: 0.25rem 0; }
+.error { color: #b91c1c; }
+ul.errorlist li { margin: 0; }
+form .helptext { color: #777; font-size: 0.85rem; display: block; }
+
+/* Comments */
+.comments { margin-top: 2rem; }
+.comment {
+  border-top: 1px solid #e5e5e5;
+  padding: 0.75rem 0;
+}
+
+/* Pagination */
+.pagination { display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
+.pagination a { color: #0c4b33; }
+
+.actions a { margin-right: 0.75rem; color: #0c4b33; }
+
+.footer {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+  padding: 2rem 0 1rem;
+}

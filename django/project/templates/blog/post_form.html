@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if form.instance.pk %}Edit post{% else %}New post{% endif %} — {{ block.super }}
+{% endblock %}
+
+{% block content %}
+  <h1>{% if form.instance.pk %}Edit "{{ form.instance.title }}"{% else %}New post{% endif %}</h1>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    {% if form.instance.pk %}
+      <a href="{% url 'blog:post_detail' form.instance.pk %}">Cancel</a>
+    {% else %}
+      <a href="{% url 'blog:post_list' %}">Cancel</a>
+    {% endif %}
+  </form>
+{% endblock %}

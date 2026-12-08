@@ -1,0 +1,7 @@
+fastapi[standard]>=0.115
+sqlalchemy>=2.0
+pyjwt>=2.8
+passlib[bcrypt]>=1.7
+bcrypt<4.1          # passlib 1.7.x version-detection workaround
+pydantic-settings>=2.2
+pytest>=8.0

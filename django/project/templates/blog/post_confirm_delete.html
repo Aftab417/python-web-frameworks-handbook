@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Delete post — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <h1>Delete "{{ object.title }}"?</h1>
+  <p>This cannot be undone. All comments on this post will be deleted too.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="danger">Yes, delete</button>
+    <a href="{% url 'blog:post_detail' object.pk %}">Cancel</a>
+  </form>
+{% endblock %}

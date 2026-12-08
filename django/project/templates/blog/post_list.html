@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Posts — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <h1>Latest posts</h1>
+
+  {% if all_tags %}
+    <p class="tag-bar">
+      Filter:
+      <a href="{% url 'blog:post_list' %}" {% if not active_tag %}class="active"{% endif %}>all</a>
+      {% for tag in all_tags %}
+        <a href="{% url 'blog:post_list' %}?tag={{ tag.name|urlencode }}"
+           {% if active_tag == tag.name %}class="active"{% endif %}>{{ tag.name }}</a>
+      {% endfor %}
+    </p>
+  {% endif %}
+
+  <ul class="post-list">
+    {% for post in posts %}
+      {% include "blog/_post_card.html" with post=post %}
+    {% empty %}
+      <li>No posts yet.
+        {% if user.is_authenticated %}<a href="{% url 'blog:post_create' %}">Write the first one</a>.{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <nav class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if active_tag %}&tag={{ active_tag|urlencode }}{% endif %}">&laquo; newer</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if active_tag %}&tag={{ active_tag|urlencode }}{% endif %}">older &raquo;</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <h1>{{ post.title }}
+      {% if not post.published %}<span class="draft-badge">draft</span>{% endif %}
+    </h1>
+    <p class="meta">
+      by {{ post.author.username }}, {{ post.created_at|date:"F j, Y" }}
+      {% if post.updated_at|date:"U" != post.created_at|date:"U" %}
+        (updated {{ post.updated_at|date:"M j, Y" }})
+      {% endif %}
+    </p>
+
+    {% if post.tags.all %}
+      <p class="tags">
+        {% for tag in post.tags.all %}
+          <a class="tag" href="{% url 'blog:post_list' %}?tag={{ tag.name|urlencode }}">{{ tag.name }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+
+    <div class="post-body">{{ post.body|linebreaks }}</div>
+
+    {% if user == post.author %}
+      <p class="actions">
+        <a href="{% url 'blog:post_update' post.pk %}">Edit</a>
+        <a href="{% url 'blog:post_delete' post.pk %}">Delete</a>
+      </p>
+    {% endif %}
+  </article>
+
+  <section class="comments">
+    <h2>{{ post.comments.count }} comment{{ post.comments.count|pluralize }}</h2>
+
+    {% for comment in post.comments.all %}
+      <div class="comment">
+        <p class="meta">{{ comment.author.username }} — {{ comment.created_at|date:"M j, Y H:i" }}</p>
+        <p>{{ comment.body|linebreaks }}</p>
+      </div>
+    {% empty %}
+      <p class="muted">No comments yet.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      {% if post.published %}
+        <form method="post" action="{% url 'blog:add_comment' post.pk %}">
+          {% csrf_token %}
+          {{ comment_form.as_p }}
+          <button type="submit">Add comment</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p><a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to comment.</p>
+    {% endif %}
+  </section>
+{% endblock %}

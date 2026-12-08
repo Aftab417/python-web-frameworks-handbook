@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}About — Jinja2 Demo{% endblock %}
+
+{% block content %}
+  <h1>About</h1>
+  <p>{{ description|default("No description provided.") }}</p>
+
+  <h2>Auto-escaping demo</h2>
+  <p>This variable contains a script tag, rendered harmlessly as text:</p>
+  <pre>{{ evil_input }}</pre>
+{% endblock %}
